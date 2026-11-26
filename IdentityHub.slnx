@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/0. Libraries/" />
+  <Folder Name="/1. Models/">
+    <Project Path="IdentityHub.Membership/IdentityHub.Membership.csproj" />
+  </Folder>
+  <Folder Name="/2. Business rules/">
+    <Project Path="IdentityHub.Business/IdentityHub.Business.csproj" />
+  </Folder>
+  <Folder Name="/3. Clients/">
+    <Project Path="IdentityHub.Api/IdentityHub.Api.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Folder Name="/Tests/" />
+</Solution>

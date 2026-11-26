@@ -1,0 +1,9 @@
+# Visual Studio
+.vs/
+
+# .NET Core build folders
+bin/
+obj/
+
+# Config
+appsettings.*.json
