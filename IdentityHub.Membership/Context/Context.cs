@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using IdentityHub.Membership.Models;
+﻿using IdentityHub.Membership.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace IdentityHub.Membership.Context;
@@ -113,6 +111,8 @@ public partial class Context : DbContext
                     j =>
                     {
                         j.HasKey("UserId", "RoleId");
+                        j.IndexerProperty<Guid>("UserId");
+                        j.IndexerProperty<Guid>("RoleId");
                     });
         });
 
