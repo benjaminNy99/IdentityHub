@@ -1,7 +1,7 @@
 ﻿using IdentityHub.Membership.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace IdentityHub.Membership.Context;
+namespace IdentityHub.Membership.Contexts;
 
 public partial class Context : DbContext
 {

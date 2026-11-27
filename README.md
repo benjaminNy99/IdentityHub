@@ -9,5 +9,5 @@ La API referencia a Business, donde van las reglas de negocio. Business referenc
 Desde la raíz de la solución, ejecuta este comando para generar los modelos y el contexto en Membership a partir de la base de datos local.
 
 ```powershell
-dotnet ef dbcontext scaffold "Data Source=(local); Initial Catalog=IdentityHub; Connection Timeout=30;Integrated Security=true;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -o Models --context-dir .\Context --context Context --project IdentityHub.Membership --no-onconfiguring --no-pluralize
+dotnet ef dbcontext scaffold "Data Source=(local); Initial Catalog=IdentityHub; Connection Timeout=30;Integrated Security=true;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -o Models --context-dir .\Contexts --context Context --project IdentityHub.Membership --no-onconfiguring --no-pluralize
 ```

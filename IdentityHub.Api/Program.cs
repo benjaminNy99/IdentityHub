@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<IdentityHub.Membership.Context.Context>(options =>
+builder.Services.AddDbContext<IdentityHub.Membership.Contexts.Context>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("Membership")
     )
@@ -27,7 +27,7 @@ var summaries = new[]
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
 };
 
-app.MapGet("/weatherforecast", (IdentityHub.Membership.Context.Context context) =>
+app.MapGet("/weatherforecast", (IdentityHub.Membership.Contexts.Context context) =>
 {
     var count = context.User.Count();
 
