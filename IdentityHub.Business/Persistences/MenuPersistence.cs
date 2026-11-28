@@ -1,5 +1,6 @@
-﻿using IdentityHub.Business.Abstractions.Persistence;
-using IdentityHub.Business.Validation;
+﻿using FluentValidation;
+using IdentityHub.Business.Abstractions.Persistence;
+using IdentityHub.Business.Validators;
 using IdentityHub.Membership.Contexts;
 using IdentityHub.Membership.Models;
 using IdentityHub.Membership.Queries;
@@ -28,7 +29,7 @@ namespace IdentityHub.Business.Persistences
             entity.Active = true;
 
             var validator = new MenuValidator();
-            validator.Validate(entity);
+            validator.ValidateAndThrow(entity);
 
             _context.Menu.Add(entity);
         }
@@ -92,7 +93,7 @@ namespace IdentityHub.Business.Persistences
             menu.Name = entity.Name;
 
             var validator = new MenuValidator();
-            validator.Validate(entity);
+            validator.ValidateAndThrow(entity);
 
             _context.Menu.Update(menu);
         }

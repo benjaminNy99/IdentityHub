@@ -1,5 +1,6 @@
-﻿using IdentityHub.Business.Abstractions.Persistence;
-using IdentityHub.Business.Validation;
+﻿using FluentValidation;
+using IdentityHub.Business.Abstractions.Persistence;
+using IdentityHub.Business.Validators;
 using IdentityHub.Membership.Contexts;
 using IdentityHub.Membership.Models;
 using IdentityHub.Membership.Queries;
@@ -29,7 +30,7 @@ namespace IdentityHub.Business.Persistences
             entity.LastSession = DateTime.Now;
 
             var validator = new UserValidator();
-            validator.Validate(entity);
+            validator.ValidateAndThrow(entity);
 
             _context.User.Add(entity);
         }
@@ -77,7 +78,7 @@ namespace IdentityHub.Business.Persistences
             }
 
             var validator = new UserValidator();
-            validator.Validate(entity);
+            validator.ValidateAndThrow(entity);
 
             _context.User.Update(user);
         }

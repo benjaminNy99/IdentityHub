@@ -1,5 +1,6 @@
-﻿using IdentityHub.Business.Abstractions.Persistence;
-using IdentityHub.Business.Validation;
+﻿using FluentValidation;
+using IdentityHub.Business.Abstractions.Persistence;
+using IdentityHub.Business.Validators;
 using IdentityHub.Membership.Contexts;
 using IdentityHub.Membership.Models;
 using IdentityHub.Membership.Queries;
@@ -27,7 +28,7 @@ namespace IdentityHub.Business.Persistences
             entity.RoleId = Guid.NewGuid();
 
             var validator = new RoleValidator();
-            validator.Validate(entity);
+            validator.ValidateAndThrow(entity);
 
             _context.Role.Add(entity);
         }
@@ -64,7 +65,7 @@ namespace IdentityHub.Business.Persistences
             role.Description = entity.Description;
 
             var validator = new RoleValidator();
-            validator.Validate(entity);
+            validator.ValidateAndThrow(entity);
 
             _context.Role.Update(role);
         }
