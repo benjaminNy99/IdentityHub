@@ -7,7 +7,7 @@ using IdentityHub.Membership.Queries;
 namespace IdentityHub.Business.Persistences
 {
     public class MenuPersistence
-        : ICreate<Menu>, IDelete<Guid>, IDisable<Guid>, IEnable<Guid>, IUpdate<Menu>
+        : IActivatable<Guid>, ICreate<Menu>, IDelete<Guid>, IUpdate<Menu>
     {
         protected readonly Context _context;
         protected readonly MenuQueries _menuQueries;

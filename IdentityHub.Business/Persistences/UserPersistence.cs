@@ -7,7 +7,7 @@ using IdentityHub.Membership.Queries;
 namespace IdentityHub.Business.Persistences
 {
     public sealed class UserPersistence
-        : ICreate<User>, IDisable<Guid>, IEnable<Guid>, IUpdate<User>
+        : IActivatable<Guid>, ICreate<User>, IUpdate<User>
     {
         protected readonly Context _context;
         protected readonly UserQueries _userQueries;
