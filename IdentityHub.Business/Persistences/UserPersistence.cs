@@ -1,4 +1,5 @@
 ﻿using IdentityHub.Business.Abstractions.Persistence;
+using IdentityHub.Business.Validation;
 using IdentityHub.Membership.Contexts;
 using IdentityHub.Membership.Models;
 using IdentityHub.Membership.Queries;
@@ -8,8 +9,8 @@ namespace IdentityHub.Business.Persistences
     public class UserPersistence
         : ICreate<User>, IDisable<Guid>, IEnable<Guid>, IUpdate<User>
     {
-        protected Context _context;
-        protected UserQueries _userQueries;
+        protected readonly Context _context;
+        protected readonly UserQueries _userQueries;
 
         public UserPersistence(Context context)
         {
@@ -21,6 +22,14 @@ namespace IdentityHub.Business.Persistences
         {
             if (await _userQueries.ExistsUsernameAsync(entity.Username))
                 throw new InvalidOperationException("El nombre de usuario ya se encuentra en uso");
+
+            entity.UserId = Guid.NewGuid();
+            entity.Active = true;
+            entity.CreationDate = DateOnly.FromDateTime(DateTime.Now);
+            entity.LastSession = DateTime.Now;
+
+            var validator = new UserValidator();
+            validator.Validate(entity);
 
             _context.User.Add(entity);
         }
@@ -59,9 +68,18 @@ namespace IdentityHub.Business.Persistences
             if (user is null)
                 throw new Exception("No se encontro al usuario");
 
-            // TODO: actualizar campos
+            if (user.Username != entity.Username)
+            {
+                if (await _userQueries.ExistsUsernameAsync(entity.Username))
+                    throw new InvalidOperationException("El nombre de usuario ya se encuentra en uso");
 
-            _context.User.Add(user);
+                user.Username = entity.Username;
+            }
+
+            var validator = new UserValidator();
+            validator.Validate(entity);
+
+            _context.User.Update(user);
         }
     }
 }
