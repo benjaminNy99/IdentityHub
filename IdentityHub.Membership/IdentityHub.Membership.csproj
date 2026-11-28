@@ -18,9 +18,4 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Persistences\" />
-    <Folder Include="Querys\" />
-  </ItemGroup>
-
 </Project>
