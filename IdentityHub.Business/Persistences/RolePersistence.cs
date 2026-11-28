@@ -20,6 +20,7 @@ namespace IdentityHub.Business.Persistences
 
         public async Task CreateAsync(Role entity)
         {
+            _roleQueries.DisableTraking();
             if (await _roleQueries.ExistsNameAsync(entity.Name))
                 throw new InvalidOperationException("El nombre del rol ya se encuentra en uso");
 
