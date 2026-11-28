@@ -6,7 +6,7 @@ using IdentityHub.Membership.Queries;
 
 namespace IdentityHub.Business.Persistences
 {
-    public class UserPersistence
+    public sealed class UserPersistence
         : ICreate<User>, IDisable<Guid>, IEnable<Guid>, IUpdate<User>
     {
         protected readonly Context _context;
@@ -36,7 +36,7 @@ namespace IdentityHub.Business.Persistences
 
         public async Task DisabledAsync(Guid key)
         {
-            _userQueries.DisableTraking();
+            _userQueries.EnableTraking();
             var user = await _userQueries.GetAsync(key);
 
             if (user is null)
@@ -49,7 +49,7 @@ namespace IdentityHub.Business.Persistences
 
         public async Task EnableAsync(Guid key)
         {
-            _userQueries.DisableTraking();
+            _userQueries.EnableTraking();
             var user = await _userQueries.GetAsync(key);
 
             if (user is null)

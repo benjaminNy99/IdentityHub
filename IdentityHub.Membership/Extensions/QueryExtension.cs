@@ -5,10 +5,15 @@ namespace IdentityHub.Membership.Extensions
 {
     internal static class QueryExtension
     {
-        public static IQueryable<T> ApplyTracking<T>(this IQueryable<T> query, QueryAbstraction abstraction)
+        public static IQueryable<T> ApplyOptions<T>(this IQueryable<T> query, QueryAbstraction<T> abstraction)
             where T : class
-            => abstraction.Tracking
-                ? query.AsTracking()
-                : query.AsNoTracking();
+        {
+            query = abstraction.Tracking ? query.AsTracking() : query.AsNoTracking();
+
+            foreach (var include in abstraction.Includes)
+                query = query.Include(include);
+
+            return query;
+        }
     }
 }

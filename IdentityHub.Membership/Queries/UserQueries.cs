@@ -6,20 +6,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IdentityHub.Membership.Queries
 {
-    public sealed class UserQueries : QueryAbstraction
+    public sealed class UserQueries : QueryAbstraction<User>
     {
-        protected Context _context;
+        protected readonly Context _context;
 
         public UserQueries(Context context)
-        {
-            _context = context;
-        }
+            => _context = context;
 
         public async Task<User?> GetAsync(Guid userId)
         {
-            var user = _context.User
-                .ApplyTracking(this)
-                .SingleOrDefault(x => x.UserId == userId);
+            var user = await _context.User
+                .ApplyOptions(this)
+                .SingleOrDefaultAsync(x => x.UserId == userId);
 
             return user;
         }
