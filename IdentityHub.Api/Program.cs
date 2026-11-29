@@ -1,4 +1,7 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+
+ValidatorOptions.Global.LanguageManager.Culture = new System.Globalization.CultureInfo("es");
 
 var builder = WebApplication.CreateBuilder(args);
 
