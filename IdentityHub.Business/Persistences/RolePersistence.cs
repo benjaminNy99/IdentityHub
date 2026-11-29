@@ -22,13 +22,10 @@ namespace IdentityHub.Business.Persistences
         public async Task CreateAsync(Role entity)
         {
             _roleQueries.DisableTraking();
-            if (await _roleQueries.ExistsNameAsync(entity.Name))
-                throw new InvalidOperationException("El nombre del rol ya se encuentra en uso");
-
             entity.RoleId = Guid.NewGuid();
 
-            var validator = new RoleValidator();
-            validator.ValidateAndThrow(entity);
+            var validator = new RoleValidator(_roleQueries);
+            await validator.ValidateAndThrowAsync(entity);
 
             _context.Role.Add(entity);
         }
@@ -54,18 +51,11 @@ namespace IdentityHub.Business.Persistences
             if (role is null)
                 throw new Exception("No se encontro el rol");
 
-            if (role.Name != entity.Name)
-            {
-                if (await _roleQueries.ExistsNameAsync(entity.Name))
-                    throw new InvalidOperationException("El nombre del rol ya se encuentra en uso");
+            var validator = new RoleValidator(_roleQueries, role.Name);
+            await validator.ValidateAndThrowAsync(entity);
 
-                role.Name = entity.Name;
-            }
-
+            role.Name = entity.Name;
             role.Description = entity.Description;
-
-            var validator = new RoleValidator();
-            validator.ValidateAndThrow(entity);
 
             _context.Role.Update(role);
         }

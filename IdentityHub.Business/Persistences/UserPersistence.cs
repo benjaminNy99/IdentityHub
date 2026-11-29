@@ -21,16 +21,13 @@ namespace IdentityHub.Business.Persistences
 
         public async Task CreateAsync(User entity)
         {
-            if (await _userQueries.ExistsUsernameAsync(entity.Username))
-                throw new InvalidOperationException("El nombre de usuario ya se encuentra en uso");
-
             entity.UserId = Guid.NewGuid();
             entity.Active = true;
             entity.CreationDate = DateOnly.FromDateTime(DateTime.Now);
             entity.LastSession = DateTime.Now;
 
-            var validator = new UserValidator();
-            validator.ValidateAndThrow(entity);
+            var validator = new UserValidator(_userQueries);
+            await validator.ValidateAndThrowAsync(entity);
 
             _context.User.Add(entity);
         }
@@ -69,17 +66,10 @@ namespace IdentityHub.Business.Persistences
             if (user is null)
                 throw new Exception("No se encontro al usuario");
 
-            if (user.Username != entity.Username)
-            {
-                if (await _userQueries.ExistsUsernameAsync(entity.Username))
-                    throw new InvalidOperationException("El nombre de usuario ya se encuentra en uso");
+            var validator = new UserValidator(_userQueries, user.Username);
+            await validator.ValidateAndThrowAsync(entity);
 
-                user.Username = entity.Username;
-            }
-
-            var validator = new UserValidator();
-            validator.ValidateAndThrow(entity);
-
+            user.Username = entity.Username;
             _context.User.Update(user);
         }
     }

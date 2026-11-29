@@ -22,14 +22,11 @@ namespace IdentityHub.Business.Persistences
         public async Task CreateAsync(Menu entity)
         {
             _menuQueries.DisableTraking();
-            if (await _menuQueries.ExistsUrlAsync(entity.Url))
-                throw new Exception("La url del menu ya se encuentra en uso");
-
             entity.MenuId = Guid.NewGuid();
             entity.Active = true;
 
-            var validator = new MenuValidator();
-            validator.ValidateAndThrow(entity);
+            var validator = new MenuValidator(_menuQueries);
+            await validator.ValidateAndThrowAsync(entity);
 
             _context.Menu.Add(entity);
         }
@@ -82,18 +79,11 @@ namespace IdentityHub.Business.Persistences
             if (menu is null)
                 throw new Exception("No se encontro el menu");
 
-            if (entity.Url != menu.Url)
-            {
-                if (await _menuQueries.ExistsUrlAsync(entity.Url))
-                    throw new Exception("La url del menu ya se encuentra en uso");
+            var validator = new MenuValidator(_menuQueries, menu.Url);
+            await validator.ValidateAndThrowAsync(entity);
 
-                menu.Url = entity.Url;
-            }
-
+            menu.Url = entity.Url;
             menu.Name = entity.Name;
-
-            var validator = new MenuValidator();
-            validator.ValidateAndThrow(entity);
 
             _context.Menu.Update(menu);
         }
